@@ -1,4 +1,4 @@
-name: Cypress Tests
+name: Pipeline de Testes E2E
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   pull_request:
 
 jobs:
-  cypress-run:
+  execucao-testes-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -17,31 +17,31 @@ jobs:
       API_URL: https://serverest.dev
 
     steps:
-      - name: Checkout
+      - name: Fazer checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
-      - name: Install dependencies
+      - name: Instalar dependências
         run: npm ci
 
-      - name: Install Cypress binary
+      - name: Instalar Cypress
         run: npx cypress install
 
-      - name: Verify Cypress installation
+      - name: Validar Cypress
         run: npx cypress verify
 
-      - name: Run API tests
+      - name: Executar testes de API
         run: npm run test:api
 
-      - name: Run web tests
+      - name: Executar testes web
         run: npm run test:web
 
-      - name: Upload Cypress artifacts
+      - name: Enviar artefatos do Cypress
         if: failure()
         uses: actions/upload-artifact@v4
         with:

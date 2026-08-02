@@ -72,4 +72,4 @@ npm run cy:open
 
 ## CI/CD
 
-O workflow em `.github/workflows/cypress.yml` executa as suítes de API e frontend no GitHub Actions com `npm ci`, `npx cypress verify`, `npm run test:api` e `npm run test:web`. Em caso de falha, os screenshots e vídeos do Cypress são enviados como artefatos.
+O workflow `Pipeline de Testes E2E` em `.github/workflows/cypress.yml` executa as suítes de API e frontend no GitHub Actions com `npm ci`, `npx cypress verify`, `npm run test:api` e `npm run test:web`. Em caso de falha, os screenshots e vídeos do Cypress são enviados como artefatos.
