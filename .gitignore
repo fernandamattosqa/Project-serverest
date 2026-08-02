@@ -1,0 +1,7 @@
+node_modules
+cypress/screenshots
+cypress/videos
+npm-debug.log*
+.cache
+.DS_Store
+coverage
