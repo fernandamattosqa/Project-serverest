@@ -1,10 +1,10 @@
 const { RegisterPage } = require('../../pages/RegisterPage');
 const { buildUser } = require('../../factories/userFactory');
 
-describe('Frontend - Cadastro de usuário', () => {
+describe('Cenário: cadastro de usuário no frontend', () => {
   const registerPage = new RegisterPage();
 
-  it('deve cadastrar um novo usuário com sucesso', () => {
+  it('Dado que o visitante acessa o formulário de cadastro Quando preenche os dados Então o usuário deve ser cadastrado com sucesso', () => {
     const user = buildUser();
 
     registerPage.visit();

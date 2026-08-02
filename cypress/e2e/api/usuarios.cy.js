@@ -1,10 +1,10 @@
 const userService = require('../../services/userService');
 const { buildUser } = require('../../factories/userFactory');
 
-describe('API - Usuários', () => {
+describe('Cenário: cadastro e consulta de usuário na API', () => {
   let userId;
 
-  it('deve cadastrar um usuário e consultá-lo por ID', () => {
+  it('Dado que um usuário é cadastrado Quando a API consulta o ID Então deve retornar os dados cadastrados', () => {
     const user = buildUser();
 
     userService

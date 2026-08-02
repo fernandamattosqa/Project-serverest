@@ -5,7 +5,7 @@ const { buildAdminUser, buildUser } = require('../../factories/userFactory');
 const { buildProduct } = require('../../factories/productFactory');
 const { buildCart } = require('../../factories/cartFactory');
 
-describe('API - Produto e carrinho', () => {
+describe('Cenário: produto, carrinho e cancelamento da compra na API', () => {
   let adminUserId;
   let shopperUserId;
   let adminToken;
@@ -30,7 +30,7 @@ describe('API - Produto e carrinho', () => {
     }
   });
 
-  it('deve criar um produto como admin, montar um carrinho e desfazer a compra', () => {
+  it('Dado que um administrador cria um produto e um cliente monta um carrinho Quando o cliente cancela a compra Então o estoque deve ser reabastecido', () => {
     const adminUser = buildAdminUser();
     const shopperUser = buildUser();
     const product = buildProduct({ quantidade: 10 });

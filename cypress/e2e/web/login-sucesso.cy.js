@@ -3,12 +3,12 @@ const { LoginPage } = require('../../pages/LoginPage');
 const { HomePage } = require('../../pages/HomePage');
 const { buildUser } = require('../../factories/userFactory');
 
-describe('Frontend - Login com sucesso', () => {
+describe('Cenário: login com sucesso no frontend', () => {
   const registerPage = new RegisterPage();
   const loginPage = new LoginPage();
   const homePage = new HomePage();
 
-  it('deve permitir login após o cadastro', () => {
+  it('Dado que um usuário foi cadastrado Quando informa suas credenciais Então deve acessar a área logada', () => {
     const user = buildUser();
 
     registerPage.visit();

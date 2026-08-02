@@ -1,10 +1,10 @@
 const userService = require('../../services/userService');
 const { buildUser } = require('../../factories/userFactory');
 
-describe('API - Login', () => {
+describe('Cenário: autenticação de usuário na API', () => {
   let userId;
 
-  it('deve autenticar um usuário com sucesso', () => {
+  it('Dado que existe um usuário cadastrado Quando ele envia as credenciais corretas Então deve receber a autenticação com sucesso', () => {
     const user = buildUser();
 
     userService
